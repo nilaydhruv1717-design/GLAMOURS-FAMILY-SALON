@@ -134,6 +134,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
   <div class="min-h-[1024px] flex flex-col overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
+    <!-- DEMO NOTICE BANNER -->
+    <div id="demo-notice-banner" role="region" aria-label="Demo website notice" class="w-full border-b border-accent/40 bg-on-surface px-gutter-md py-2 text-center text-surface">
+      <div class="mx-auto flex max-w-7xl items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[16px] shrink-0 text-accent" aria-hidden="true">info</span>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-surface">
+          Sample made by Nilay Dhruv. Not the official website.
+        </p>
+      </div>
+    </div>
+
     <!-- =================================================================== -->
     <!-- SECTION 1: STICKY HEADER & NAVIGATION                               -->
     <!-- =================================================================== -->
@@ -1191,11 +1201,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </label>
 
               <!-- Feedback Banner -->
-              <div id="booking-feedback" hidden class="md:col-span-2 rounded-lg border p-gutter-md"></div>
+              <div id="booking-feedback" class="md:col-span-2 rounded-lg border border-accent bg-accent-container p-gutter-md text-center font-body text-body-sm text-on-accent-container">
+                Demo only, form not active.
+              </div>
 
-              <!-- Submit Button -->
-              <div class="md:col-span-2 flex justify-center pt-gutter-xs">
-                <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex w-full sm:w-auto items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-xl py-3.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <!-- Submit Button (Disabled in Demo) -->
+              <div class="md:col-span-2 flex flex-col items-center gap-gutter-xs pt-gutter-xs">
+                <button id="booking-submit-btn" type="submit" disabled aria-disabled="true" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex w-full sm:w-auto cursor-not-allowed items-center justify-center gap-gutter-sm rounded-full bg-primary/50 px-gutter-xl py-3.5 text-on-primary shadow-sm opacity-75">
                   <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
                   <span data-design-text-token="label-lg" class="font-label text-label-lg">Send WhatsApp Enquiry</span>
                 </button>
@@ -1318,10 +1330,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 Message us directly on WhatsApp for quick appointment requests.
               </p>
               <div class="mt-auto flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
-                <a id="contact-whatsapp-btn" href="https://wa.me/918780247026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs rounded-full bg-success px-gutter-md py-2 font-label text-label-md text-on-success transition-colors hover:opacity-90">
+                <button id="contact-whatsapp-btn" type="button" data-demo-whatsapp="true" class="inline-flex items-center gap-gutter-xs rounded-full bg-success px-gutter-md py-2 font-label text-label-md text-on-success transition-colors hover:opacity-90">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
                   <span>WhatsApp Us</span>
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -1458,11 +1470,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <span class="pointer-events-none hidden rounded-full bg-on-surface px-gutter-md py-1.5 font-label text-label-md text-surface shadow-md opacity-0 transition-opacity duration-state-change group-hover:opacity-100 sm:inline-block">
       Chat with us
     </span>
-    <button id="floating-whatsapp-btn" type="button" aria-label="Chat with us on WhatsApp" title="Chat with us" class="flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-on-primary shadow-lg transition-transform duration-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+    <button id="floating-whatsapp-btn" type="button" data-demo-whatsapp="true" aria-label="Chat with us on WhatsApp" title="Chat with us" class="flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-on-primary shadow-lg transition-transform duration-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
       <svg class="h-7 w-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.16C10.56 20.16 9.11 19.76 7.84 19.01L7.54 18.83L4.42 19.65L5.25 16.61L5.06 16.3C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.68 12.05 3.68C14.25 3.68 16.32 4.54 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.27 16.46 16.58 20.16 12.05 20.16ZM16.57 13.99C16.32 13.87 15.1 13.27 14.87 13.18C14.65 13.1 14.48 13.06 14.32 13.31C14.15 13.56 13.68 14.11 13.54 14.28C13.39 14.45 13.25 14.47 13 14.34C12.76 14.22 11.96 13.96 11.02 13.12C10.29 12.47 9.79 11.66 9.65 11.41C9.5 11.17 9.63 11.03 9.76 10.91C9.87 10.8 10.01 10.62 10.13 10.48C10.25 10.33 10.3 10.23 10.38 10.07C10.46 9.9 10.42 9.76 10.36 9.63C10.3 9.51 9.8 8.29 9.59 7.8C9.39 7.32 9.19 7.38 9.04 7.37H8.56C8.4 7.37 8.13 7.43 7.9 7.68C7.68 7.93 7.04 8.53 7.04 9.74C7.04 10.96 7.92 12.14 8.05 12.31C8.17 12.48 9.79 14.97 12.27 16.04C12.86 16.29 13.32 16.45 13.68 16.56C14.27 16.75 14.81 16.72 15.23 16.66C15.7 16.59 16.69 16.06 16.89 15.49C17.1 14.91 17.1 14.42 17.04 14.32C16.98 14.22 16.81 14.11 16.57 13.99Z"></path>
       </svg>
     </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DEMO WHATSAPP NOTICE MODAL                                            -->
+  <!-- ===================================================================== -->
+  <div id="demo-whatsapp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="demo-whatsapp-modal-title" class="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/70 p-gutter-md">
+    <div class="w-full max-w-md rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-xl shadow-xl">
+      <div class="flex flex-col items-center text-center gap-gutter-md">
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent-container text-on-accent-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">info</span>
+        </span>
+        <h3 id="demo-whatsapp-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+          Demo Preview Notice
+        </h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          WhatsApp functionality will be activated after the website is officially purchased.
+        </p>
+        <button id="demo-whatsapp-modal-close" type="button" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+          Close
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
@@ -1655,62 +1689,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (bookingForm) {
         bookingForm.addEventListener('submit', function (e) {
           e.preventDefault();
-          var fullName = (document.getElementById('booking-name').value || '').trim();
-          var phoneRaw = (document.getElementById('booking-phone').value || '').trim();
-          var phoneDigits = phoneRaw.replace(/\D/g, '');
-          var service = (document.getElementById('booking-service').value || '').trim();
-          var prefDate = (document.getElementById('booking-date').value || '').trim();
-          var prefTime = (document.getElementById('booking-time').value || '').trim();
-          var message = (document.getElementById('booking-message').value || '').trim();
-
-          var validName = fullName.length >= 2;
-          var validPhone = phoneDigits.length >= 10 && phoneDigits.length <= 15;
-          var validService = service.length > 0;
-          var validDate = prefDate.length > 0 && (!dateInput.min || prefDate >= dateInput.min);
-          var validTime = prefTime.length > 0;
-
-          setFieldError('error-name', !validName);
-          setFieldError('error-phone', !validPhone);
-          setFieldError('error-service', !validService);
-          setFieldError('error-date', !validDate);
-          setFieldError('error-time', !validTime);
-
-          if (!(validName && validPhone && validService && validDate && validTime)) {
-            if (feedbackBox) {
-              feedbackBox.className = 'md:col-span-2 rounded-lg border border-error bg-surface-container-lowest p-gutter-md font-body text-body-sm text-error';
-              feedbackBox.textContent = 'Please complete all required appointment fields above.';
-              feedbackBox.removeAttribute('hidden');
-            }
-            return;
+          e.stopPropagation();
+          if (feedbackBox) {
+            feedbackBox.className = 'md:col-span-2 rounded-lg border border-accent bg-accent-container p-gutter-md text-center font-body text-body-sm text-on-accent-container';
+            feedbackBox.textContent = 'Demo only, form not active.';
+            feedbackBox.removeAttribute('hidden');
           }
-
-          var enquiryText =
-            'Hello ' + SALON_CONFIG.BUSINESS_NAME + '!\n' +
-            'I would like to enquire about booking an appointment.\n' +
-            'Name: ' + fullName + '\n' +
-            'Phone: ' + phoneRaw + '\n' +
-            'Service: ' + service + '\n' +
-            'Preferred Date: ' + prefDate + '\n' +
-            'Preferred Time: ' + prefTime +
-            (message ? '\nMessage: ' + message : '') +
-            '\nPlease let me know the availability. Thank you!';
-
-          if (isConfigured(SALON_CONFIG.WHATSAPP_NUMBER)) {
-            var cleanWa = SALON_CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '');
-            var waUrl = 'https://wa.me/' + cleanWa + '?text=' + encodeURIComponent(enquiryText);
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
-            if (feedbackBox) {
-              feedbackBox.className = 'md:col-span-2 rounded-lg border border-success bg-surface-container-lowest p-gutter-md font-body text-body-sm text-success';
-              feedbackBox.textContent = 'Opening WhatsApp with your appointment enquiry details.';
-              feedbackBox.removeAttribute('hidden');
-            }
-          } else {
-            if (feedbackBox) {
-              feedbackBox.className = 'md:col-span-2 rounded-lg border border-accent bg-accent-container p-gutter-md font-body text-body-sm text-on-accent-container';
-              feedbackBox.innerHTML = '<strong>Demo Preview Ready:</strong> Configure <code>WHATSAPP_NUMBER</code> in the script to launch WhatsApp directly.<br><br><strong>Generated Enquiry Message:</strong><br>' + enquiryText.replace(/\n/g, '<br>');
-              feedbackBox.removeAttribute('hidden');
-            }
-          }
+          return false;
         });
       }
 
@@ -1759,15 +1744,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      // 8. Floating WhatsApp Action
-      var floatingWaBtn = document.getElementById('floating-whatsapp-btn');
-      if (floatingWaBtn) {
-        floatingWaBtn.addEventListener('click', function () {
-          var cleanWa = SALON_CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '');
-          var msg = 'Hello ' + SALON_CONFIG.BUSINESS_NAME + '! I would like to enquire about your salon services.';
-          window.open('https://wa.me/' + cleanWa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+      // 8. Demo-Only WhatsApp Notice Modal
+      var demoWaModal = document.getElementById('demo-whatsapp-modal');
+      var demoWaClose = document.getElementById('demo-whatsapp-modal-close');
+
+      function openDemoWaModal() {
+        if (demoWaModal) {
+          demoWaModal.removeAttribute('hidden');
+          if (demoWaClose) demoWaClose.focus();
+        }
+      }
+
+      function closeDemoWaModal() {
+        if (demoWaModal) demoWaModal.setAttribute('hidden', '');
+      }
+
+      document.querySelectorAll('[data-demo-whatsapp="true"]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          openDemoWaModal();
+        });
+      });
+
+      if (demoWaClose) demoWaClose.addEventListener('click', closeDemoWaModal);
+      if (demoWaModal) {
+        demoWaModal.addEventListener('click', function (e) {
+          if (e.target === demoWaModal) closeDemoWaModal();
         });
       }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && demoWaModal && !demoWaModal.hasAttribute('hidden')) {
+          closeDemoWaModal();
+        }
+      });
 
       // 9. Intersection Observer Scroll Reveal
       var reveals = document.querySelectorAll('.reveal');
